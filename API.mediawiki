@@ -1,6 +1,10 @@
-És molt important especificar adequadament una API per tal que la pugui fer servir molta gent.
+És molt important especificar adequadament una API per tal que altra gent pugui utilitzar el nostre servei.
 
-En l'exemple del karaoke tenim 3 crides, i les especificarem amb uns quadres tal que aquests:
+Tenim les següents crides:
+* /api/nvots/{tema_id}
+* /api/fet/{tema_id}
+* /api/vota/{tema_id}
+
 
 == nvots ==
 Al ser una crida GET, els paràmetres han d'anar a la URL. Si fos POST, anirien afegits en el cos de la ''request'':
