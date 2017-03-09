@@ -1,0 +1,52 @@
+Hi ha les següents crides:
+* /api/nvots/{id_tema}
+* /api/fet/{id_tema}
+* /api/vota/{id_tema}
+
+== nvots ==
+
+{| class="wikitable"
+!colspan="3"|Request
+|-
+!colspan="3"|GET /api/nvots/{tema_id}
+|-
+!Param
+!Values
+!Description
+|-
+| tema_id
+| integer
+| ID del tema del que volem saber el nº de vots que té
+|}
+
+Aquesta response retorna les dades en format '''JSON''', però podria tenir altres formats (XML, plain text):
+{| class="wikitable"
+!colspan="3"|Response : JSON
+|-
+!colspan="3"|GET /api/nvots/{tema_id}
+|-
+!Param
+!Values
+!Description
+|-
+| status
+| "OK" / "ERROR"
+| Estat intern de la consulta/acció
+|-
+| nvots
+| integer
+| Total de vots per al tema
+|-
+| tema_id
+| integer
+| ID del tema consultat
+|}
+
+
+== fet ==
+
+...
+
+== vota ==
+
+...
