@@ -1,9 +1,11 @@
-Hi ha les següents crides:
-* /api/nvots/{id_tema}
-* /api/fet/{id_tema}
-* /api/vota/{id_tema}
+És molt important especificar adequadament una API per tal que la pugui fer servir molta gent.
 
-== nvots ==
+En l'exemple del karaoke tenim 3 crides, i les especificarem amb uns quadres tal que aquests:
+
+=== nvots ===
+Al ser una crida GET, els paràmetres han d'anar a la URL. Si fos POST, anirien afegits en el cos de la ''request'':
+
+[https://github.com/emieza/laravel-karaoke/blob/master/app/Http/Controllers/TemaController.php#L68 Veure codi del TemaController@nvots]
 
 {| class="wikitable"
 !colspan="3"|Request
@@ -42,11 +44,94 @@ Aquesta response retorna les dades en format '''JSON''', però podria tenir altr
 | ID del tema consultat
 |}
 
+Per exemple, per testejar-la:
+ $ curl http://localhost:8000/api/nvots/1
+ {"status":"OK","tema_id":"1","nvots":1}
 
-== fet ==
+<br>
 
-...
+=== vota ===
+[https://github.com/emieza/laravel-karaoke/blob/master/app/Http/Controllers/TemaController.php#L112 Veure codi de TemaController@vota]
 
-== vota ==
+{| class="wikitable"
+!colspan="3"|Request
+|-
+!colspan="3"|GET /api/vota/{tema_id}
+|-
+!Param
+!Values
+!Description
+|-
+| tema_id
+| integer
+| ID del tema del que volem saber el nº de vots que té
+|}
 
-...
+{| class="wikitable"
+!colspan="3"|Response : JSON
+|-
+!colspan="3"|GET /api/vota/{tema_id}
+|-
+!Param
+!Values
+!Description
+|-
+| status
+| "OK" / "ERROR"
+| Estat intern de la consulta/acció
+|-
+| vot
+| true / false
+| Estat actual del nostre vot de la nostra IP
+|-
+| nvots
+| integer
+| Total de vots per al tema
+|-
+| message
+| text
+| Missatge de text amb la descripció de l'error o acció
+|}
+
+<br>
+
+=== fet ===
+[https://github.com/emieza/laravel-karaoke/blob/master/app/Http/Controllers/TemaController.php#L86 Veure codi de TemaController@fet]
+ 
+{| class="wikitable"
+!colspan="3"|Request
+|-
+!colspan="3"|GET /api/vota/{tema_id}
+|-
+!Param
+!Values
+!Description
+|-
+| tema_id
+| integer
+| ID del tema del que volem saber el nº de vots que té
+|}
+
+{| class="wikitable"
+!colspan="3"|Response : JSON
+|-
+!colspan="3"|GET /api/vota/{tema_id}
+|-
+!Param
+!Values
+!Description
+|-
+| status
+| "OK" / "ERROR"
+| Estat intern de la consulta/acció
+|-
+| fet
+| true / false
+| Estat actual del tema (fet / no fet)
+|-
+| message
+| text
+| Missatge de text amb la descripció de l'error o acció
+|}
+
+<br>
