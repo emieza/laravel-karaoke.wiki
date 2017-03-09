@@ -2,7 +2,7 @@
 
 En l'exemple del karaoke tenim 3 crides, i les especificarem amb uns quadres tal que aquests:
 
-=== nvots ===
+== nvots ==
 Al ser una crida GET, els paràmetres han d'anar a la URL. Si fos POST, anirien afegits en el cos de la ''request'':
 
 [https://github.com/emieza/laravel-karaoke/blob/master/app/Http/Controllers/TemaController.php#L68 Veure codi del TemaController@nvots]
@@ -50,7 +50,7 @@ Per exemple, per testejar-la:
 
 <br>
 
-=== vota ===
+== vota ==
 [https://github.com/emieza/laravel-karaoke/blob/master/app/Http/Controllers/TemaController.php#L112 Veure codi de TemaController@vota]
 
 {| class="wikitable"
@@ -95,7 +95,7 @@ Per exemple, per testejar-la:
 
 <br>
 
-=== fet ===
+== fet ==
 [https://github.com/emieza/laravel-karaoke/blob/master/app/Http/Controllers/TemaController.php#L86 Veure codi de TemaController@fet]
  
 {| class="wikitable"
